@@ -147,7 +147,12 @@
         <button class="chip-type" type="button" data-type="long"><strong>Long-form</strong>From $40</button>
       </div>
     </div>
-      <form id="form" name="order" method="POST" data-netlify="true" hidden>
+      <form id="form" name="order" method="POST" action="https://api.web3forms.com/submit" hidden>
+        <!-- Replace DIN_NYCKEL with your Web3Forms access key -->
+        <input type="hidden" name="access_key" value="055ce6a1-af95-4ce3-abce-57a7358e5e57">
+        <input type="hidden" name="subject" value="New order - Walther Visuals">
+        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+        <input type="checkbox" name="botcheck" style="display: none;">
         <h3 id="form-title"></h3>
         <input type="hidden" name="type" id="type">
 
