@@ -92,3 +92,19 @@ document.querySelectorAll('.chip').forEach(chip => {
     });
   });
 });
+
+// Fade sections in when they scroll into view
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+  document.querySelectorAll('#home section, footer section').forEach(section => {
+    section.classList.add('fade');
+    observer.observe(section);
+  });
+}

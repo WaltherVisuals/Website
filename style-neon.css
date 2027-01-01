@@ -129,3 +129,31 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 nav a { white-space: nowrap; }
 .page-head .badge { color: var(--cyan); margin-bottom: 16px; }
 @media (max-width: 640px) { nav { flex-wrap: wrap; gap: 2px; } nav a { padding: 8px 10px; font-size: .95rem; } }
+
+/* Discount banner: slides back and forth */
+.promo { display: block; overflow: hidden; container-type: inline-size; padding: 9px 0; background: linear-gradient(90deg, var(--pink-dark), #5b2bd9); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.promo span { display: inline-block; padding: 0 16px; animation: slide 7s ease-in-out infinite alternate; }
+.promo:hover span { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(calc(100cqw - 100%)); } }
+
+/* Thumbnails swing on hover */
+.reel img:hover, .pick:hover img, button.work:hover { animation: swing .7s ease-in-out; }
+@keyframes swing { 20% { rotate: 4deg; } 40% { rotate: -3deg; } 60% { rotate: 2deg; } 80% { rotate: -1deg; } }
+
+/* Hero thumbnails float, buttons lift */
+.reel img { animation: float 5s ease-in-out infinite alternate; }
+.reel img:nth-child(2) { animation-delay: -2s; }
+.reel img:nth-child(3) { animation-delay: -4s; }
+.reel img:hover { animation: swing .7s ease-in-out; }
+@keyframes float { to { translate: 0 -12px; } }
+.button { transition: translate .2s; }
+.button:hover { translate: 0 -3px; }
+
+/* Sections fade in while scrolling */
+.fade { opacity: 0; translate: 0 30px; transition: opacity .6s, translate .6s; }
+.fade.show { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .promo { white-space: normal; text-align: center; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
