@@ -39,6 +39,7 @@ function stopVideos() {
 // Tabs: show the one that matches the address, for example #order
 function showTab() {
   stopVideos();
+  document.body.dataset.tab = location.hash.slice(1);
   const tabs = ['home', 'portfolio', 'packs', 'order'];
   const current = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   for (const id of tabs) {
@@ -107,4 +108,23 @@ if ('IntersectionObserver' in window) {
     section.classList.add('fade');
     observer.observe(section);
   });
+}
+
+// Close the offer. It stays closed until the browser tab is closed
+function hideOffer() {
+  document.querySelectorAll('.promo').forEach(promo => { promo.hidden = true; });
+}
+document.querySelectorAll('.promo-close').forEach(button => {
+  button.addEventListener('click', () => {
+    hideOffer();
+    try { sessionStorage.setItem('offerClosed', '1'); } catch (e) {}
+  });
+});
+try { if (sessionStorage.getItem('offerClosed')) hideOffer(); } catch (e) {}
+
+// Copy the thumbnails so the sliding row loops without a gap
+const track = document.querySelector('.track');
+const originals = [...track.children];
+for (let i = 0; i < 3; i++) {
+  originals.forEach(item => track.append(item.cloneNode(true)));
 }

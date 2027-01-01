@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="style-neon.css">
 </head>
 <body>
-  <a class="promo" href="#order"><span>🔥 Under 100 subscribers? Get 30% off your first order! 🔥</span></a>
   <header>
     <a class="brand" href="#home">Walther Visuals</a>
     <nav>
@@ -20,6 +19,11 @@
     </nav>
   </header>
 
+  <div class="promo promo-top">
+    <a href="#order"><strong>30% off</strong> your first order for channels under 100 subscribers</a>
+    <button class="promo-close" type="button" aria-label="Close offer">&times;</button>
+  </div>
+
   <main>
     <div class="tab" id="home">
     <div class="hero">
@@ -29,10 +33,15 @@
         <p><strong>Your gameplay. Made unskippable.</strong><br>Shorts and long-form edits for gaming creators, from someone who makes gaming videos too.</p>
         <div><a class="button" href="#order">Order an edit</a> <a class="button ghost" href="#portfolio">See my work</a></div>
       </div>
-      <div class="reel">
-        <img src="https://i.ytimg.com/vi/QHre0zzJc8Y/hqdefault.jpg" alt="" loading="lazy">
-        <img src="https://i.ytimg.com/vi/vMgHr50fJuk/hqdefault.jpg" alt="" loading="lazy">
-        <img src="https://i.ytimg.com/vi/Yr-mtTFzE68/hqdefault.jpg" alt="" loading="lazy">
+      <div class="marquee">
+        <div class="track">
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/QHre0zzJc8Y/hqdefault.jpg" alt=""></a>
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/vMgHr50fJuk/hqdefault.jpg" alt=""></a>
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/Yr-mtTFzE68/hqdefault.jpg" alt=""></a>
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/SBVIEm3dXso/hqdefault.jpg" alt=""></a>
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/bGP3-Hdb0uM/hqdefault.jpg" alt=""></a>
+          <a href="#portfolio" tabindex="-1"><img src="https://i.ytimg.com/vi/pLDrKgyQ3nA/hqdefault.jpg" alt=""></a>
+        </div>
       </div>
     </div>
 
@@ -147,6 +156,11 @@
         <button class="chip-type" type="button" data-type="shorts"><strong>Shorts</strong>From $10</button>
         <button class="chip-type" type="button" data-type="long"><strong>Long-form</strong>From $40</button>
       </div>
+    </div>
+    <div class="promo promo-card">
+      <span class="promo-big">30% off</span>
+      <p><strong>Your first order</strong>For channels with under 100 subscribers.</p>
+      <button class="promo-close" type="button" aria-label="Close offer">&times;</button>
     </div>
       <form id="form" name="order" method="POST" action="https://api.web3forms.com/submit" hidden>
         <!-- Replace DIN_NYCKEL with your Web3Forms access key -->
