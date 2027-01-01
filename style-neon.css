@@ -165,3 +165,10 @@ body[data-tab="order"] .promo-top { display: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } }
 @media (max-width: 480px) { .promo-card { flex-direction: column; gap: 4px; text-align: center; padding: 20px 40px; } }
+
+/* Payment info on the order tab */
+.payment { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; max-width: 640px; margin: 0 auto 32px; padding: 22px 24px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+.payment h3, .payment p { grid-column: 1 / -1; margin: 0; }
+.payment h3 { color: var(--text); font-size: 1.4rem; }
+.payment strong { display: block; font-family: var(--display); font-weight: 400; font-size: 2.2rem; color: var(--cyan); }
+.payment p { font-size: .9rem; }
