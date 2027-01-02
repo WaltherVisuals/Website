@@ -172,3 +172,8 @@ body[data-tab="order"] .promo-top { display: none; }
 .payment h3 { color: var(--text); font-size: 1.4rem; }
 .payment strong { display: block; font-family: var(--display); font-weight: 400; font-size: 2.2rem; color: var(--cyan); }
 .payment p { font-size: .9rem; }
+
+/* Logo */
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand img { display: block; }
+.logo-big { display: block; width: 130px; height: auto; margin: 0 auto 20px; }
